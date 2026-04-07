@@ -1,0 +1,37 @@
+﻿networks:
+  secure-net:
+    driver: bridge
+
+volumes:
+  rsa-keys:
+
+services:
+  rsa-server:
+    build: ./server
+    container_name: rsa-server
+    ports:
+      - "5000:5000"
+    volumes:
+      - rsa-keys:/app/keys
+      - ./logs:/app/logs
+    networks:
+      - secure-net
+    environment:
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=5000
+      - SESSION_TIMEOUT=3600
+    restart: unless-stopped
+
+  rsa-client-demo:
+    build: ./client
+    container_name: rsa-client
+    stdin_open: true
+    tty: true
+    depends_on:
+      - rsa-server
+    networks:
+      - secure-net
+    environment:
+      - SERVER_HOST=rsa-server
+      - SERVER_PORT=5000
+    restart: "no"

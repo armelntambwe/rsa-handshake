@@ -1,0 +1,53 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Clés RSA (ne jamais commit les clés privées !)
+keys/*.pem
+keys/*.key
+!keys/.gitkeep
+
+# Logs
+logs/*.log
+logs/*.log.*
+!logs/.gitkeep
+
+# Docker
+*.pid
+docker-compose.override.yml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichiers temporaires
+*.tmp
+*.bak
+*.backup
+
+# Environnement virtuel
+venv/
+env/
+.env
+.venv
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets
+*.secret
+*.p12
